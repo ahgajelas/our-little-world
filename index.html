@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff8fb">
+  <meta name="description" content="A little private space for two.">
+  <title>Our Little World</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+
+  <!-- LOGIN SCREEN -->
+  <section class="auth-screen" id="auth-screen">
+    <div class="auth-card">
+      <div class="auth-logo">♡</div>
+      <p class="eyebrow">A PRIVATE SPACE FOR TWO</p>
+      <h1>Welcome to <span class="accent-text">our little world</span></h1>
+      <p class="subheading">A little place that belongs to the two of you.</p>
+
+      <form id="login-form">
+        <label class="auth-label" for="login-email">Email</label>
+        <input
+          id="login-email"
+          type="email"
+          placeholder="Your email address"
+          autocomplete="username"
+          required
+        >
+
+        <label class="auth-label" for="login-password">Password</label>
+        <input
+          id="login-password"
+          type="password"
+          placeholder="Your password"
+          autocomplete="current-password"
+          required
+        >
+
+        <button class="primary-button" type="submit" id="login-button">
+          Enter our little world
+        </button>
+
+        <p class="selection-message" id="login-feedback" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- MAIN APP -->
+  <div class="app-shell" hidden>
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Our Little World home">
+        <span class="brand-mark">♡</span>
+        <span>
+          <strong>our little world</strong>
+          <small>private space for two</small>
+        </span>
+      </a>
+
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-link active" data-page="home"><span>⌂</span> Home</button>
+        <button class="nav-link" data-page="mood"><span>♡</span> Our Mood</button>
+        <button class="nav-link" data-page="history"><span>◷</span> Mood History</button>
+        <button class="nav-link" data-page="calendar"><span>▦</span> Her Calendar</button>
+        <button class="nav-link" data-page="settings"><span>⚙</span> Settings</button>
+      </nav>
+
+      <div class="sidebar-note">
+        <span>✦</span>
+        <p>A little reminder: be kind to each other, and to yourselves.</p>
+      </div>
+
+      <div class="sidebar-footer">Made with care · v1.0 preview</div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="mobile-brand">
+          <span class="brand-mark">♡</span>
+          <strong>our little world</strong>
+        </div>
+
+        <div class="topbar-actions">
+          <span class="private-label">
+            <span class="status-dot"></span>
+            PRIVATE SPACE
+          </span>
+          <button class="logout-button" id="logout-button">Log out ↗</button>
+        </div>
+      </header>
+
+      
+<!-- HOME -->
+<section class="page active" id="page-home">
+  <div class="welcome-row">
+    <div>
+      <p class="eyebrow" id="today-label">YOUR LITTLE CORNER</p>
+      <h1>Hello, <span class="accent-text" id="welcome-name">there</span> ♡</h1>
+      <p class="subheading">A small space for the little things that matter.</p>
+    </div>
+    <div class="sun-art" aria-hidden="true">☀</div>
+  </div>
+
+  <!-- SHARED MOOD DASHBOARD -->
+  <article class="feature-card shared-mood-card home-mood-dashboard">
+    <div class="card-heading">
+      <div>
+        <p class="eyebrow">A LITTLE UPDATE FROM BOTH OF YOU</p>
+        <h2>How are we today?</h2>
+      </div>
+      <span class="sparkle">♡</span>
+    </div>
+
+    <div id="home-shared-moods" class="shared-mood-grid">
+      <p class="muted">Loading your shared moods...</p>
+    </div>
+
+    <p class="selection-message" id="home-mood-sync-status" aria-live="polite">
+      Connecting to your shared space...
+    </p>
+
+    <button class="text-button" data-go="mood">
+      Update your mood <span>→</span>
+    </button>
+  </article>
+
+  <!-- QUICK CHECK-IN -->
+  <article class="feature-card mood-feature">
+    <div class="card-heading">
+      <div>
+        <p class="eyebrow">A QUICK CHECK-IN</p>
+        <h2>How are you feeling?</h2>
+      </div>
+      <span class="sparkle">✦</span>
+    </div>
+
+    <p class="muted">Choose a mood whenever you want. You can change it anytime.</p>
+
+    <div class="mood-grid compact-moods">
+      <button class="mood-choice" data-mood="Happy"><span>😆</span><small>Happy</small></button>
+      <button class="mood-choice" data-mood="Loved"><span>🥰</span><small>Loved</small></button>
+      <button class="mood-choice" data-mood="Sad"><span>🥺</span><small>Sad</small></button>
+      <button class="mood-choice" data-mood="Bored"><span>😴</span><small>Bored</small></button>
+      <button class="mood-choice" data-mood="Upset"><span>😤</span><small>Upset</small></button>
+      <button class="mood-choice" data-mood="Calm"><span>😌</span><small>Calm</small></button>
+    </div>
+
+    <p class="selection-message" id="home-mood-message" aria-live="polite">
+      Your mood hasn't been set yet.
+    </p>
+    <button class="text-button" data-go="mood">
+      Open mood space <span>→</span>
+    </button>
+  </article>
+
+  <!-- QUICK ACCESS -->
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">YOUR SPACE</p>
+      <h2>Little spaces</h2>
+    </div>
+  </div>
+
+  <div class="quick-grid">
+    <button class="quick-card" data-go="mood">
+      <span class="quick-icon pink">♡</span>
+      <strong>Our Mood</strong>
+      <small>Check in with each other</small>
+    </button>
+
+    <button class="quick-card" data-go="calendar">
+      <span class="quick-icon lilac">▦</span>
+      <strong>Her Calendar</strong>
+      <small>A simple cycle calendar</small>
+    </button>
+  </div>
+
+  <div class="gentle-note">
+    <span>✧</span>
+    <p>There's no need to have the perfect day. Just take it one moment at a time.</p>
+  </div>
+</section>
+
+
+      <!-- MOOD -->
+<section class="page" id="page-mood">
+  <div class="page-intro">
+    <p class="eyebrow">A LITTLE CHECK-IN</p>
+    <h1>Our <span class="accent-text">Mood</span></h1>
+    <p class="subheading">
+      Let each other know how you're feeling, whenever you need to.
+    </p>
+  </div>
+
+  <article class="feature-card shared-mood-card">
+    <div class="card-heading">
+      <div>
+        <p class="eyebrow">A LITTLE UPDATE FROM BOTH OF YOU</p>
+        <h2>How are we feeling?</h2>
+      </div>
+      <span class="sparkle">♡</span>
+    </div>
+
+    <div id="shared-mood-list" class="shared-mood-grid">
+      <p class="muted">Loading your shared moods...</p>
+    </div>
+
+    <p class="selection-message" id="mood-sync-status" aria-live="polite">
+      Connecting to your shared space...
+    </p>
+  </article>
+
+  <article class="feature-card mood-editor-card">
+    <p class="eyebrow">YOUR CURRENT MOOD</p>
+
+    <div class="current-mood">
+      <span id="current-mood-emoji">🤍</span>
+      <div>
+        <h2 id="current-mood-title">Not set yet</h2>
+        <p class="muted" id="current-mood-time">
+          Choose a mood below
+        </p>
+      </div>
+    </div>
+
+    <h3 class="choose-title">What describes your mood?</h3>
+
+    <div class="mood-grid" id="all-moods">
+      <button class="mood-choice" data-mood="Happy"><span>😆</span><small>Happy</small></button>
+      <button class="mood-choice" data-mood="Loved"><span>🥰</span><small>Loved</small></button>
+      <button class="mood-choice" data-mood="Sad"><span>🥺</span><small>Sad</small></button>
+      <button class="mood-choice" data-mood="Bored"><span>😴</span><small>Bored</small></button>
+      <button class="mood-choice" data-mood="Upset"><span>😤</span><small>Upset</small></button>
+      <button class="mood-choice" data-mood="Calm"><span>😌</span><small>Calm</small></button>
+      <button class="mood-choice" data-mood="Want some space"><span>🧘</span><small>Want some space</small></button>
+      <button class="mood-choice" data-mood="Overthinking"><span>💭</span><small>Overthinking</small></button>
+      <button class="mood-choice" data-mood="Need comfort"><span>🤍</span><small>Need comfort</small></button>
+      <button class="mood-choice" data-mood="Busy"><span>📚</span><small>Busy</small></button>
+      <button class="mood-choice" data-mood="Tired"><span>🌙</span><small>Tired</small></button>
+      <button class="mood-choice" data-mood="Okay"><span>🌷</span><small>Just okay</small></button>
+    </div>
+
+    <label class="field-label" for="mood-note">
+      Add a little note <span>(optional)</span>
+    </label>
+
+    <textarea
+      id="mood-note"
+      rows="3"
+      maxlength="160"
+      placeholder="Anything you want to share..."
+    ></textarea>
+
+    <div class="form-row">
+      <span class="muted tiny">Your partner can see this update.</span>
+      <button class="primary-button" id="save-mood">Save my mood</button>
+    </div>
+
+    <p class="selection-message" id="mood-feedback" aria-live="polite"></p>
+  </article>
+
+  <p class="privacy-hint">
+    Your mood and note are shared with the other member of this private space.
+  </p>
+</section>
+
+
+<!-- MOOD HISTORY -->
+<section class="page" id="page-history">
+  <div class="page-intro">
+    <p class="eyebrow">LITTLE MOMENTS, SAVED</p>
+    <h1>Mood <span class="accent-text">History</span></h1>
+    <p class="subheading">
+      A little collection of how we've been feeling.
+    </p>
+  </div>
+
+  <article class="feature-card history-card">
+    <div class="card-heading">
+      <div>
+        <p class="eyebrow">YOUR SHARED JOURNAL</p>
+        <h2>Past moments ♡</h2>
+      </div>
+      <span class="sparkle">✧</span>
+    </div>
+
+    <div class="history-toolbar">
+      <label for="history-filter">Show updates</label>
+      <select id="history-filter">
+        <option value="all">Both of us</option>
+        <option value="mine">My updates</option>
+        <option value="partner">Partner's updates</option>
+      </select>
+    </div>
+
+    <p id="history-status" class="selection-message" aria-live="polite">
+      Loading mood history...
+    </p>
+
+    <div id="history-list" class="history-list">
+      <p class="muted">Your moments will appear here.</p>
+    </div>
+
+    <button id="load-more-history" class="text-button" hidden>
+      Load more moments ↓
+    </button>
+  </article>
+
+  <p class="privacy-hint">
+    This history is shared only with members of your private space.
+  </p>
+</section>
+
+
+      <!-- CALENDAR -->
+      <section class="page" id="page-calendar">
+        <div class="page-intro">
+          <p class="eyebrow">A GENTLE TRACKER</p>
+          <h1>Her <span class="accent-text">Calendar</span></h1>
+          <p class="subheading">A simple place to record dates and notes.</p>
+        </div>
+
+        <article class="feature-card">
+          <div class="calendar-top">
+            <button class="calendar-arrow" id="prev-month" aria-label="Previous month">‹</button>
+            <h2 id="month-title">Month Year</h2>
+            <button class="calendar-arrow" id="next-month" aria-label="Next month">›</button>
+          </div>
+
+          <div class="calendar-grid calendar-weekdays">
+            <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span>
+            <span>Fri</span><span>Sat</span><span>Sun</span>
+          </div>
+
+          <div class="calendar-grid" id="calendar-days"></div>
+
+          <div class="legend">
+            <span><i class="legend-dot recorded"></i> Recorded period</span>
+            <span><i class="legend-dot estimate"></i> Estimate (not active yet)</span>
+          </div>
+
+          <div class="period-form">
+            <p class="eyebrow">RECORD A PERIOD</p>
+
+            <div class="period-inputs">
+              <label class="period-field">
+                Start date
+                <input type="date" id="period-start">
+              </label>
+
+              <label class="period-field">
+                End date
+                <input type="date" id="period-end">
+              </label>
+            </div>
+
+            <button class="primary-button" id="save-period">Save period</button>
+            <p class="selection-message" id="period-feedback" aria-live="polite"></p>
+          </div>
+
+          <div class="period-history">
+            <p class="eyebrow">RECORDED PERIODS</p>
+            <div id="period-list">
+              <p class="muted tiny">No periods recorded yet.</p>
+            </div>
+          </div>
+
+          <div class="gentle-note">
+            <span>♡</span>
+            <p>Only record dates Keisha chooses to enter. Predictions are not included. This prototype stores dates only in this browser; they are not shared with your partner yet.</p>
+          </div>
+
+          <p class="muted tiny">
+            This is a simple date log, not a medical tool. Cycle predictions and secure sharing can be considered later.
+          </p>
+        </article>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="page" id="page-settings">
+        <div class="page-intro">
+          <p class="eyebrow">YOUR LITTLE SPACE</p>
+          <h1>Settings</h1>
+          <p class="subheading">A few details about your app.</p>
+        </div>
+
+        <article class="feature-card settings-card">
+          <div class="settings-row">
+            <div><strong>App name</strong><small>Our Little World</small></div>
+            <span>♡</span>
+          </div>
+
+          <div class="settings-row">
+            <div><strong>Privacy</strong><small>Login is protected with Supabase Auth.</small></div>
+            <span>🔒</span>
+          </div>
+
+          <div class="settings-row">
+            <div><strong>Installable app</strong><small>PWA setup is included in this starter.</small></div>
+            <span>✦</span>
+          </div>
+
+          <p class="privacy-hint">
+            Mood and calendar entries are still stored locally in this preview. Secure sharing will be added separately.
+          </p>
+        </article>
+      </section>
+
+      <footer class="mobile-footer">our little world <span>♡</span></footer>
+    </main>
+  </div>
+</body>
+</html>
